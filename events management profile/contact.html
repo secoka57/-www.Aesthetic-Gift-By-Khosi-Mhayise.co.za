@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us | Coka & Brothers Africa Projects</title>
+
+<!-- CSS -->
+<link rel="stylesheet" href="style.css" />
+
+<!-- Boxicons -->
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside>
+  <h1>Coka & Brothers</h1>
+  <ul>
+    <li><a href="index.html#home"><i class='bx bx-home'></i>Home</a></li>
+    <li><a href="about.html"><i class='bx bx-user'></i>About</a></li>
+    <li><a href="services.html"><i class='bx bx-briefcase'></i>Services</a></li>
+    <li><a href="marketing.html"><i class='bx bx-devices'></i>Marketing & Branding</a></li>
+    <li><a href="security.html"><i class='bx bx-shield'></i>Security Services</a></li>
+    <li><a href="events.html"><i class='bx bx-calendar'></i>Events</a></li>
+    <li><a href="blog.html"><i class='bx bx-news'></i>Blog</a></li>
+    <li><a href="portfolio.html"><i class='bx bx-image'></i>Portfolio</a></li>
+    <li><a href="projects.html"><i class='bx bx-folder'></i>Projects</a></li>
+    <li><a href="team.html"><i class='bx bx-group'></i>Team</a></li>
+    <li><a href="clients.html"><i class='bx bx-briefcase-alt-2'></i>Clients</a></li>
+    <li class="active"><a href="contact.html"><i class='bx bx-envelope'></i>Contact</a></li>
+  </ul>
+</aside>
+
+<!-- Hero Section -->
+<section class="hero" data-bg="img/contact-hero.webp">
+  <div class="content"> 
+    <h1>Contact Us</h1>
+    <p>Get in touch for Events, Marketing & Branding, or Security Services</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section" id="contact">
+  <h2>Contact Us</h2>
+  <p class="section-intro">Reach out for bookings, services, partnerships, and inquiries.</p>
+
+  <div class="contact-container">
+
+    <!-- Contact Information -->
+    <div class="contact-info">
+      <h3>Contact Details</h3>
+      <p><i class='bx bx-map'></i> Mkhondo Local Municipality, Mpumalanga, South Africa</p>
+      <p><i class='bx bx-phone'></i> <a href="tel:+27827344414">+27 82 734 4414</a></p>
+      <p><i class='bx bx-envelope'></i> <a href="mailto:secoka@cokaandbrothers.co.za">secoka@cokaandbrothers.co.za</a></p>
+      <p><i class='bx bx-time'></i> Mon–Fri: 8am–5pm | Sat: 9am–2pm</p>
+
+      <h3>Services & Prices</h3>
+      <ul>
+        <li>Events Management – Starting at R15,000</li>
+        <li>Marketing & Branding – Starting at R10,000</li>
+        <li>Security Services – Starting at R8,000</li>
+      </ul>
+
+      <h3>Social Media</h3>
+      <div class="social-links">
+        <a href="#"><i class='bx bxl-facebook'></i></a>
+        <a href="#"><i class='bx bxl-instagram'></i></a>
+        <a href="#"><i class='bx bxl-twitter'></i></a>
+        <a href="#"><i class='bx bxl-linkedin'></i></a>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form-wrapper">
+      <h3>Send Us a Message / Request a Quote</h3>
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <input type="tel" name="phone" placeholder="Phone Number" />
+        <label>Select Services & Quantity:</label>
+        <div>
+          <input type="checkbox" name="serviceItems" value="Events Management" /> Events Management
+          <input type="number" name="quantity_Events Management" min="1" value="1" />
+        </div>
+        <div>
+          <input type="checkbox" name="serviceItems" value="Marketing & Branding" /> Marketing & Branding
+          <input type="number" name="quantity_Marketing & Branding" min="1" value="1" />
+        </div>
+        <div>
+          <input type="checkbox" name="serviceItems" value="Security Services" /> Security Services
+          <input type="number" name="quantity_Security Services" min="1" value="1" />
+        </div>
+        <textarea name="message" placeholder="Your Message" rows="5"></textarea>
+        <button type="submit">Send / Generate Quote</button>
+      </form>
+      <div id="formMessage" class="form-message"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AI Chatbot -->
+<div id="ai-chatbot">
+  <div id="chat-header">
+    <h3>AI Assistant</h3>
+    <button id="chat-close">X</button>
+  </div>
+  <div id="chat-body">
+    <div id="chat-messages"></div>
+  </div>
+  <div id="chat-input">
+    <input type="text" id="userMessage" placeholder="Ask me anything..." />
+    <button id="sendMessage">Send</button>
+  </div>
+</div>
+<button id="chat-toggle">Chat</button>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <p>&copy; 2025 Coka & Brothers Africa Projects (Pty) Ltd. All Rights Reserved.</p>
+    <p>Events Management | Marketing & Branding | Security Services</p>
+  </div>
+</footer>
+
+<!-- jsPDF Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+const chatToggle = document.getElementById('chat-toggle');
+const aiChatbot = document.getElementById('ai-chatbot');
+const chatClose = document.getElementById('chat-close');
+const sendMessage = document.getElementById('sendMessage');
+const userMessageInput = document.getElementById('userMessage');
+const chatMessages = document.getElementById('chat-messages');
+
+chatToggle.addEventListener('click', () => aiChatbot.style.display = 'flex');
+chatClose.addEventListener('click', () => aiChatbot.style.display = 'none');
+
+function appendMessage(text, sender) {
+  const msg = document.createElement('div');
+  msg.className = `${sender}-message`;
+  msg.textContent = text;
+  chatMessages.appendChild(msg);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// === PDF Quotation Generator with Terms & Policy ===
+function generatePDFQuotation(serviceItems, userName, userEmail, userPhone) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  const quoteNo = `ZNQ-${Math.floor(Math.random()*9000+1000)}-${new Date().getFullYear().toString().slice(-2)}`;
+  const referenceNo = `REF-${Math.floor(Math.random()*90000+10000)}`;
+
+  // Company Header
+  doc.setFontSize(12);
+  doc.text("COKA AND BROTHERS AFRICA PROJECTS (PTY) LTD", 20, 20);
+  doc.setFontSize(11);
+  doc.text("Stand No 2724 Ethandukukhanya, 2724, 2380 MP Mkhondo, South Africa", 20, 28);
+  doc.text("Phone: +27 82 734 4414 | Email: secoka@cokaandbrothers.co.za", 20, 36);
+  doc.text("----------------------------------------------------------------------------------------------------------", 20, 44);
+
+  // Quote Info
+  doc.setFontSize(10);
+  doc.text("Quotation", 20, 60);
+  doc.setFontSize(11);
+  doc.text(`Quote No.: ${quoteNo}`, 20, 68);
+  doc.text(`Reference No.: ${referenceNo}`, 20, 76);
+  doc.text(`Issue Date: ${new Date().toLocaleDateString()}`, 20, 84);
+
+  // Client Info
+  doc.text(`FOR: ${userName}`, 20, 96);
+  doc.text(`Email: ${userEmail}`, 20, 104);
+  doc.text(`Phone: ${userPhone}`, 20, 112);
+
+  // Table Header
+  let startY = 128;
+  doc.text("Description", 20, startY);
+  doc.text("Qty", 100, startY);
+  doc.text("Unit Price", 120, startY);
+  doc.text("VAT", 150, startY);
+  doc.text("Amount", 170, startY);
+  doc.line(20, startY + 2, 190, startY + 2);
+
+  // Table Items
+  let currentY = startY + 10;
+  let subtotal = 0;
+  serviceItems.forEach(item => {
+    const { description, quantity, unitPrice, vat } = item;
+    const amount = quantity * unitPrice;
+    subtotal += amount;
+    doc.text(description, 20, currentY);
+    doc.text(quantity.toString(), 100, currentY);
+    doc.text(`R${unitPrice.toFixed(2)}`, 120, currentY);
+    doc.text(`${vat}%`, 150, currentY);
+    doc.text(`R${amount.toFixed(2)}`, 170, currentY);
+    currentY += 8;
+  });
+
+  // Totals
+  const vatTotal = subtotal * 0.15;
+  const total = subtotal + vatTotal;
+  doc.text(`Subtotal: R${subtotal.toFixed(2)}`, 130, currentY + 10);
+  doc.text(`VAT 15%: R${vatTotal.toFixed(2)}`, 130, currentY + 18);
+  doc.text(`Total: R${total.toFixed(2)}`, 130, currentY + 26);
+
+  // Terms & Company Policy
+  doc.setFontSize(6);
+  const termsAndPolicy = `
+Coka & Brothers Africa Projects (Pty) Ltd
+Terms of Service & Company Policy
+
+1. Introduction
+Welcome to Coka & Brothers Africa Projects (Pty) Ltd.
+
+2. Scope of Services
+Events Management – Planning, organizing, and executing events.
+Marketing & Branding – Strategy development, digital marketing, brand growth.
+Security Services – Supply of trained personnel and security solutions.
+
+3. Quotations & Payments
+50% upfront, 20% on cancellation, remaining on completion.
+
+4. Client Responsibilities
+Provide accurate info, cooperate with team, ensure access.
+
+5. Cancellation & Refund Policy
+Written notice required. Fees apply as above.
+
+6. Intellectual Property
+Materials remain Company property until full payment.
+
+7. Liability & Indemnity
+Company not liable for indirect damages.
+
+8. Privacy & Data Protection
+POPIA compliant. Data used only for service delivery.
+
+9. Third-Party Services
+Company not liable for third-party errors.
+
+10. Governing Law
+South Africa, Mpumalanga Province.
+
+11. Amendments
+Company may update terms; notifications sent.
+
+12. Contact Info
+Physical Address: Stand No 2724, Ethandukukhanya, 2380, Mpumalanga, South Africa
+Phone: +27 82 734 4414 | Email: secoka@cokaandbrothers.co.za
+`;
+
+  const splitTerms = doc.splitTextToSize(termsAndPolicy, 180);
+  currentY += 40;
+  doc.text(splitTerms, 10, currentY);
+
+  doc.save(`Quotation_${quoteNo}.pdf`);
+}
+
+// === AI Bot Logic ===
+function botReply(message, userName, userEmail, userPhone) {
+  message = message.toLowerCase();
+  let reply = "Sorry, I didn't understand that.";
+
+  const servicePrices = {
+    "event": 15000,
+    "marketing": 10000,
+    "security": 8000
+  };
+
+  if(message.includes('hello') || message.includes('hi')) {
+    reply = "Hello! I can provide service info or generate a PDF quotation.";
+  } else if(message.includes('event')) {
+    reply = "Events Management starts at R15,000. Type: quote event 15000";
+  } else if(message.includes('marketing')) {
+    reply = "Marketing & Branding starts at R10,000. Type: quote marketing 10000";
+  } else if(message.includes('security')) {
+    reply = "Security Services starts at R8,000. Type: quote security 8000";
+  } else if(message.startsWith('quote')) {
+    const parts = message.split(' ');
+    if(parts.length >= 3) {
+      const service = parts[1];
+      const amount = parseFloat(parts[2]);
+      const serviceItem = [{description: service, quantity: 1, unitPrice: amount, vat: 15}];
+      generatePDFQuotation(serviceItem, userName || "Client Name", userEmail || "client@example.com", userPhone || "+27...");
+      reply = `PDF quotation generated for ${service} with estimated R${amount}.`;
+    } else {
+      reply = "Format: quote [service] [amount], e.g., quote event 20000";
+    }
+  }
+
+  setTimeout(() => appendMessage(reply, 'bot'), 500);
+}
+
+// Chatbot Send
+sendMessage.addEventListener('click', () => {
+  const message = userMessageInput.value.trim();
+  if(!message) return;
+  const userName = prompt("Enter your name for quotation:", "Client Name");
+  const userEmail = prompt("Enter your email:", "client@example.com");
+  const userPhone = prompt("Enter your phone:", "+27...");
+  appendMessage(message, 'user');
+  userMessageInput.value = '';
+  botReply(message, userName, userEmail, userPhone);
+});
+
+userMessageInput.addEventListener('keypress', e => { if(e.key==='Enter') sendMessage.click(); });
+
+// Contact Form Submit
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target;
+  const name = form.name.value;
+  const email = form.email.value;
+  const phone = form.phone.value || 'N/A';
+
+  const serviceItems = [];
+  const servicePrices = {
+    "Events Management": 15000,
+    "Marketing & Branding": 10000,
+    "Security Services": 8000
+  };
+
+  form.querySelectorAll('input[name="serviceItems"]:checked').forEach(checkbox => {
+    const service = checkbox.value;
+    const qtyInput = form.querySelector(`input[name="quantity_${service}"]`);
+    const quantity = parseInt(qtyInput.value) || 1;
+    serviceItems.push({description: service, quantity, unitPrice: servicePrices[service], vat: 15});
+  });
+
+  if(serviceItems.length === 0){
+    document.getElementById('formMessage').textContent = "Please select at least one service!";
+    return;
+  }
+
+  generatePDFQuotation(serviceItems, name, email, phone);
+  document.getElementById('formMessage').textContent = "Quotation PDF generated and downloaded!";
+  form.reset();
+});
+</script>
+
+</body>
+</html>
+

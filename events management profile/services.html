@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Coka & Brothers</title>
+  <link rel="stylesheet" href="style.css">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+  <aside>
+    <h1>Coka & Brothers</h1>
+    <ul>
+      <li><a href="index.html"><i class='bx bx-home'></i>Home</a></li>
+      <li><a href="about.html"><i class='bx bx-user'></i>About</a></li>
+      <li><a href="services.html"><i class='bx bx-briefcase'></i>Services</a></li>
+      <li><a href="marketing.html"><i class='bx bx-devices'></i>Marketing</a></li>
+      <li><a href="security.html"><i class='bx bx-shield'></i>Security</a></li>
+      <li><a href="blog.html"><i class='bx bx-news'></i>Blog</a></li>
+      <li><a href="events.html"><i class='bx bx-calendar'></i>Events</a></li>
+      <li><a href="projects.html"><i class='bx bx-folder'></i>Projects</a></li>
+      <li><a href="clients.html"><i class='bx bx-briefcase-alt-2'></i>Clients</a></li>
+      <li><a href="testimonials.html"><i class='bx bx-comment-detail'></i>Testimonials</a></li>
+      <li><a href="team.html"><i class='bx bx-group'></i>Team</a></li>
+      <li><a href="events-management.html"><i class='bx bx-calendar-check'></i>Events Mgmt</a></li>
+    </ul>
+  </aside>
+
+  <section class="hero" data-bg="img/services-hero.webp">
+    <div class="content">
+      <h1>Our Services</h1>
+      <p>Delivering excellence in Events, Marketing, and Security.</p>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <h2>What We Offer</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <i class='bx bx-briefcase'></i>
+        <h3>Events Management</h3>
+        <p>Planning and executing unforgettable events.</p>
+        <p><strong>Starting at:</strong> R15,000</p>
+        <button class="service-btn" data-service="Events Management" data-price="15000">Request Quote</button>
+      </div>
+      <div class="service-card">
+        <i class='bx bx-devices'></i>
+        <h3>Marketing & Branding</h3>
+        <p>Creating strategies that grow your brand.</p>
+        <p><strong>Starting at:</strong> R10,000</p>
+        <button class="service-btn" data-service="Marketing & Branding" data-price="10000">Request Quote</button>
+      </div>
+      <div class="service-card">
+        <i class='bx bx-shield'></i>
+        <h3>Security Services</h3>
+        <p>Reliable and professional security personnel.</p>
+        <p><strong>Starting at:</strong> R8,000</p>
+        <button class="service-btn" data-service="Security Services" data-price="8000">Request Quote</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Coka & Brothers Africa Projects (Pty) Ltd. All Rights Reserved.</p>
+  </footer>
+
+  <!-- jsPDF Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    const buttons = document.querySelectorAll(".service-btn");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const serviceName = btn.getAttribute("data-service");
+        const servicePrice = btn.getAttribute("data-price");
+
+        // Prompt user for info
+        const clientName = prompt("Enter your name:");
+        const clientEmail = prompt("Enter your email:");
+        const clientPhone = prompt("Enter your phone number:");
+
+        if(clientName && clientEmail && clientPhone) {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF();
+
+          doc.setFontSize(16);
+          doc.text("Coka & Brothers Africa Projects (Pty) Ltd", 20, 20);
+          doc.setFontSize(14);
+          doc.text("Quotation", 20, 35);
+          doc.setFontSize(12);
+          doc.text(`Client Name: ${clientName}`, 20, 50);
+          doc.text(`Email: ${clientEmail}`, 20, 58);
+          doc.text(`Phone: ${clientPhone}`, 20, 66);
+          doc.text(`Service: ${serviceName}`, 20, 80);
+          doc.text(`Estimated Price: R${servicePrice}`, 20, 88);
+          doc.text(`Date: ${new Date().toLocaleDateString()}`, 20, 100);
+          doc.text("Contact us for more info:", 20, 115);
+          doc.text("Email: secoka@cokaandbrothers.co.za", 20, 123);
+          doc.text("WhatsApp: +27 82 734 4414", 20, 131);
+
+          doc.save(`Quotation_${serviceName}.pdf`);
+        } else {
+          alert("Please provide all required details to generate the quote.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
